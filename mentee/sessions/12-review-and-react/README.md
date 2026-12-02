@@ -1,7 +1,6 @@
 # Session 12 — Review and the Road to React
 
 **Read before class. ~13 minutes.**
-**Two things to do at the bottom — plus bring a bug.**
 
 > Two small new pieces of syntax today, both because you'll see them on your first day of React. Everything else is review. Spread syntax details are in `REFERENCE.md`.
 
@@ -11,7 +10,7 @@
 
 Last session. Two jobs:
 
-1. **Lock in the foundations.** React doesn't replace anything you've learned — it's built on top of it. Every weak spot in Sessions 1–6 becomes a confusing React bug that *looks* like a React problem but isn't.
+1. **Lock in the foundations.** React doesn't replace anything you've learned — it's built on top of it. Every weak spot in Sessions 1–6 becomes a confusing React bug that _looks_ like a React problem but isn't.
 2. **Show you the bridge.** You've been building React's shapes for six weeks without the name. Today you see them side by side, so the first week of React feels like recognition, not a new language.
 
 ---
@@ -20,20 +19,20 @@ Last session. Two jobs:
 
 Here's what you built, and what React calls it:
 
-| You built | Session | React calls it |
-|---|---|---|
-| A function that takes an object, destructures it, returns an element | 7 | A **component**, with **props** |
-| `render()` — draws the page from data | 7 | React does this for you, automatically |
-| The data array your page is drawn from | 8 | **State** |
-| Change data → render | 8 | Change state → React re-renders |
-| `addEventListener("click", ...)` inside the component | 8 | `onClick={...}` on the element |
-| Ids on every item | 8 | **Keys** on every list item |
-| `tasks.map(...)` to draw a list | 6, 7 | Exactly the same — `map` renders every list in React |
-| `isDone ? "Undo" : "Done"` | 2 | Exactly the same — how React shows conditional content |
-| `statusMessage` for loading and errors | 10 | Loading and error **state** |
-| `const { data } = await axios.get(...)` | 10 | Exactly the same |
+| You built                                                            | Session | React calls it                                         |
+| -------------------------------------------------------------------- | ------- | ------------------------------------------------------ |
+| A function that takes an object, destructures it, returns an element | 7       | A **component**, with **props**                        |
+| `render()` — draws the page from data                                | 7       | React does this for you, automatically                 |
+| The data array your page is drawn from                               | 8       | **State**                                              |
+| Change data → render                                                 | 8       | Change state → React re-renders                        |
+| `addEventListener("click", ...)` inside the component                | 8       | `onClick={...}` on the element                         |
+| Ids on every item                                                    | 8       | **Keys** on every list item                            |
+| `tasks.map(...)` to draw a list                                      | 6, 7    | Exactly the same — `map` renders every list in React   |
+| `isDone ? "Undo" : "Done"`                                           | 2       | Exactly the same — how React shows conditional content |
+| `statusMessage` for loading and errors                               | 10      | Loading and error **state**                            |
+| `const { data } = await axios.get(...)`                              | 10      | Exactly the same                                       |
 
-React's big idea — *the screen is drawn from data, and you change the data, never the screen* — is Session 8's loop. You've been writing React's architecture by hand.
+React's big idea — _the screen is drawn from data, and you change the data, never the screen_ — is Session 8's loop. You've been writing React's architecture by hand.
 
 ---
 
@@ -71,13 +70,13 @@ In Sessions 8 and 9, `addTask` did `tasks.push(...)` and `toggleTask` did `task.
 
 **In React, it breaks.** Here's why, and it's Session 4:
 
-React decides whether to redraw by checking if your state is **a different object** than last time. Session 4: `===` on objects asks *"same object?"*, not *"same contents?"*. If you `push` onto the same array, it's still the same array — same reference. React compares, sees the same object, and concludes *nothing changed*. **The screen doesn't update**, and there's no error.
+React decides whether to redraw by checking if your state is **a different object** than last time. Session 4: `===` on objects asks _"same object?"_, not _"same contents?"_. If you `push` onto the same array, it's still the same array — same reference. React compares, sees the same object, and concludes _nothing changed_. **The screen doesn't update**, and there's no error.
 
 So in React, every change makes **a new** array or object. Session 6 already gave you two tools that do this: `map` and `filter` always return new arrays. For adding, you need one more: **spread**.
 
 ### Spread — `...`
 
-Three dots in front of an array means *"all the items of this array, laid out here."*
+Three dots in front of an array means _"all the items of this array, laid out here."_
 
 ```js
 const tasks = [taskA, taskB];
@@ -86,7 +85,7 @@ const moreTasks = [...tasks, taskC];
 // tasks is unchanged
 ```
 
-Works for objects too — *"all the properties of this object, laid out here"*:
+Works for objects too — _"all the properties of this object, laid out here"_:
 
 ```js
 const task = { id: 1, title: "Buy milk", isDone: false };
@@ -99,10 +98,10 @@ Properties written **after** the spread override the ones copied in. That's how 
 
 ### The three data changes, rewritten
 
-| Action | Mutating (Sessions 8–9) | New data every time (React-ready) |
-|---|---|---|
-| Add | `tasks.push(newTask)` | `tasks = [...tasks, newTask]` |
-| Delete | *(already used `filter`)* | `tasks = tasks.filter((t) => t.id !== id)` |
+| Action | Mutating (Sessions 8–9)      | New data every time (React-ready)                                         |
+| ------ | ---------------------------- | ------------------------------------------------------------------------- |
+| Add    | `tasks.push(newTask)`        | `tasks = [...tasks, newTask]`                                             |
+| Delete | _(already used `filter`)_    | `tasks = tasks.filter((t) => t.id !== id)`                                |
 | Toggle | `task.isDone = !task.isDone` | `tasks = tasks.map((t) => t.id === id ? { ...t, isDone: !t.isDone } : t)` |
 
 Read the toggle slowly — it's the most common line in React code:
@@ -135,8 +134,8 @@ function App() {
   function toggleTask(id) {
     setTasks(
       tasks.map((task) =>
-        task.id === id ? { ...task, isDone: !task.isDone } : task
-      )
+        task.id === id ? { ...task, isDone: !task.isDone } : task,
+      ),
     );
   }
 
@@ -176,7 +175,7 @@ You've spent two sessions **calling** APIs. The backend half of the course is **
 What carries straight over:
 
 - **JSON** (Session 9) — what your server will send
-- **Request methods and status codes** (Session 10 reference) — what your server will respond to and return. Your 404s will be ones *you* decided to send
+- **Request methods and status codes** (Session 10 reference) — what your server will respond to and return. Your 404s will be ones _you_ decided to send
 - **Ids** (Session 8) — every record in a database has one
 - **Arrays of objects** (Session 4) — what your server stores and returns
 - **`async`/`await` and `try`/`catch`** (Session 10) — servers wait for databases the way your page waited for the network
@@ -189,32 +188,20 @@ React adds a lot at once: JSX, components, state, effects, a build tool. You can
 
 Go through this list honestly. For each one, could you explain it out loud to someone, with an example, **without looking anything up**?
 
-- [ ] `const` vs `let`, and why `const` is the default *(S1)*
-- [ ] What `"5" + 1` gives, and why *(S1)*
-- [ ] Why `===` and never `==` *(S1)*
-- [ ] Which values are falsy, and why `0` is a trap *(S2)*
-- [ ] Ternaries — picking a value *(S2)*
-- [ ] `return` vs `console.log`, and what a function returns without `return` *(S3)*
-- [ ] Arrow functions, including the one-line form *(S3)*
-- [ ] Reading a path like `user.tasks[0].title` one step at a time *(S4)*
-- [ ] Why changing an object through one variable changes it through another *(S4)*
-- [ ] `map`, `filter`, `find` — what each gives back *(S6)*
-- [ ] Passing a function vs calling it: `fn` vs `fn()` *(S6)*
-- [ ] Object destructuring, including in parameters *(S5, S7)*
+- [ ] `const` vs `let`, and why `const` is the default _(S1)_
+- [ ] What `"5" + 1` gives, and why _(S1)_
+- [ ] Why `===` and never `==` _(S1)_
+- [ ] Which values are falsy, and why `0` is a trap _(S2)_
+- [ ] Ternaries — picking a value _(S2)_
+- [ ] `return` vs `console.log`, and what a function returns without `return` _(S3)_
+- [ ] Arrow functions, including the one-line form _(S3)_
+- [ ] Reading a path like `user.tasks[0].title` one step at a time _(S4)_
+- [ ] Why changing an object through one variable changes it through another _(S4)_
+- [ ] `map`, `filter`, `find` — what each gives back _(S6)_
+- [ ] Passing a function vs calling it: `fn` vs `fn()` _(S6)_
+- [ ] Object destructuring, including in parameters _(S5, S7)_
 
 **Anything you can't tick is your homework before React starts.** Go back to that session's README, redo its trace, and redo its prediction without looking at your old answer.
-
-### Between now and React
-
-Don't stop writing JavaScript. The best single exercise: **rebuild the Task Tracker from a blank file**, using the master key from Session 11, without looking at the old code. When you get stuck, check `REFERENCE.md` — not the old project. If you can do that, you're ready.
-
----
-
-## Today in class — bring a bug
-
-Bring **one bug** from your Expense Tracker — one you couldn't fix, or one you fixed without understanding why the fix worked. We'll debug them together, live, using Session 11's method.
-
-"I got it working but I don't know why" counts. Those are the most useful ones.
 
 ---
 
@@ -228,7 +215,7 @@ No new concepts. Every line uses Sessions 1–6. Write the final value of every 
 const items = [
   { name: "Pen", price: "2", inStock: true },
   { name: "Book", price: "10", inStock: false },
-  { name: "Bag", price: "25", inStock: true }
+  { name: "Bag", price: "25", inStock: true },
 ];
 
 function getPrice(item) {
@@ -259,9 +246,7 @@ Submit it using **this session's form link** from your mentor. Nobody else sees 
 Don't run this:
 
 ```js
-const tasks = [
-  { id: 1, title: "Buy milk", isDone: false }
-];
+const tasks = [{ id: 1, title: "Buy milk", isDone: false }];
 
 const copy = [...tasks];
 
@@ -275,6 +260,6 @@ console.log(copy === tasks);
 
 In the form, write:
 
-> I think it logs ___, ___ and ___, because ___
+> I think it logs **_, _** and **_, because _**
 
 Section 3 tells you what spread makes new. Session 4 tells you what it doesn't.
