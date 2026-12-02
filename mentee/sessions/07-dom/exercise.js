@@ -27,8 +27,6 @@ const songs = [
   { title: "Home", plays: 3, isFavourite: false },
 ];
 
-// const summary = document.getElementById("summary");
-// const songContainer = document.getElementById("song-list");
 
 function getSummary(songs) {
   totalSongs = songs.length;
@@ -36,26 +34,13 @@ function getSummary(songs) {
   return `${totalFavorites} favourites of ${totalSongs}`;
 }
 
-// function createSongElement(song) {
-//     const songElement = document.createElement("li");
-//     songElement.innerText = `${song.title} - ${song.plays} plays`;
-//     if(song.isFavourite) {
-//         songElement.classList.add("favourite");
-//     }
 
-//     return songElement;
-// }
 
 function appendSongElement(song, container) {
   container.append(song, container);
 }
 
-// function renderSongs(songs, summary, container) {
-//     summary.innerText = getSummary(songs);
-//     songs.forEach((song) => appendSongElement(song, container));
-// }
 
-// renderSongs(songs, summary, songContainer);
 
 const summary = document.getElementById("summary");
 const songContainer = document.getElementById("song-list");
@@ -72,7 +57,7 @@ function createSongElement({ title, plays, isFavourite }) {
 }
 
 function renderSongs() {
-  //songContainer.textContent = "";
+  //songContainer.textContent = ""; // removing the clearing line 
 
   if (songs.length === 0) {
     summary.textContent = "Nothing here yet";
