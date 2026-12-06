@@ -18,13 +18,13 @@
 
 // ---------- data ----------
 let expenses = [
-    {expenseName:"Meal", cost: 22, type: "Food", isPaid: false }, 
-    {expenseName: "Water Bill", cost: 100, type: "Bill", isPaid: true
+    {id: 1, expenseName:"Meal", cost: 22, type: "Food", isPaid: false }, 
+    {id: 2, expenseName: "Water Bill", cost: 100, type: "Bill", isPaid: false
     },
-    {expenseName: "Netflix", cost: 15, type:"Entertainment", isPaid: false},
-    {expenseName: "Car Note", cost: 200, type:"Bill", isPaid: true},
-    {expenseName: "Rent", cost: 700, type:"Bill", isPaid: true},
-    {expenseName: "Insurance", cost: 1000, type:"Bill", isPaid: false}
+    {id: 3,expenseName: "Netflix", cost: 15, type:"Entertainment", isPaid: false},
+    {id: 4,expenseName: "Car Note", cost: 200, type:"Bill", isPaid: true},
+    {id: 5,expenseName: "Rent", cost: 700, type:"Bill", isPaid: true},
+    {id: 6,expenseName: "Insurance", cost: 1000, type:"Bill", isPaid: false}
 
 ]
 
@@ -32,6 +32,7 @@ let expenses = [
 
 // ---------- functions ----------
 
+/*
 function fixedExpense(theExpense) {
     if (theExpense.isNecessary == true) {
         return `The expense ${theExpense.expenseName}, was needed and already in the budget.`
@@ -106,6 +107,10 @@ function describeExpense(expenses) {
 }
 
 
+for (const expense of expenses){
+    console.log(describeExpense(expense))
+}
+
 function getPriority(expense) {
     
     if (expense.isPaid === false && expense.cost > 100) {
@@ -116,7 +121,7 @@ function getPriority(expense) {
         return "Paid"
     }
 
-    /* I went about setting my conditionals by the most specific first. I do think there is some flexibility in how you handles the conditions, but since we are looking to if a bill is not paid I decided to go with those first */
+    // I went about setting my conditionals by the most specific first. I do think there is some flexibility in how you handles the conditions, but since we are looking to if a bill is not paid I decided to go with those first 
 }
 
 
@@ -174,15 +179,16 @@ function getTotalRemake(expense) {
 
 //console.log(getLabels(expenses)) //Output: [ 'Meal', 'Water Bill', 'Netflix', 'Car Note', 'Rent', 'Insurance' ]
 
-console.log(findExpense(expenses, "Rent")) //Output: { expenseName: 'Rent', cost: 700, type: 'Bill', isPaid: true }
+// console.log(findExpense(expenses, "Rent")) //Output: { expenseName: 'Rent', cost: 700, type: 'Bill', isPaid: true }
 
 
-console.log(findExpense(expenses, "Gas")) //Output: Not a value
+// console.log(findExpense(expenses, "Gas")) //Output: Not a value
 
-console.log(getTotalRemake(expenses)) //Output: 2037
+// console.log(getTotalRemake(expenses)) //Output: 2037
 
 
 // console.log(describeExpense(expenses[1])) // Output: Water Bill - $100 (Bill, Paid)
+
 // console.log(describeExpense(expenses[3])) // Output: Car Note - $200 (Bill, Paid)
 // console.log(describeExpense(expenses[5])) // Output: Insurance - $1000 (Bill, Not Paid)
 
@@ -207,3 +213,86 @@ console.log(getTotalRemake(expenses)) //Output: 2037
 
 //console.log(getunPaidarr(expenses)) // output: [ 'Meal', 'Netflix', 'Insurance' ]
 
+*/
+
+
+
+// M2: 
+
+// ---------- data changes ----------
+// One function per thing the user can do.
+// Each one changes the data, then calls render(). Nothing else.
+
+function addExpense(label, amount, category) {
+  // TODO: build a new expense object with a unique id
+
+  const newExpense = {
+    id: Date.now(),
+    expenseName: label,
+    cost: amount,
+    type: category,
+    isPaid: false,
+  };
+  // TODO: add it to expenses
+
+  expenses.push(newExpense);
+  // TODO: render()
+  
+  render()
+
+  
+}
+
+function togglePaid(id) {
+  
+    // TODO: find the expense with this id
+  const updateExpense = expenses.find((id) => id.isPaid); 
+  
+  // TODO: flip its isPaid
+  // Note for me: I have to make sure that I access the key when I am trying to make the change.
+    updateExpense.isPaid = updateExpense.isPaid? false : true; 
+
+  // TODO: render()
+    //render()
+    return updateExpense
+}
+
+console.log( "This is the result of the togglepaid function:")
+
+console.log(togglePaid(expenses[1]))
+
+function deleteExpense(id) {
+  // TODO: keep every expense EXCEPT the one with this id
+  // TODO: render()
+}
+
+// ---------- drawing ----------
+// These build the page from the data. They never change the data.
+
+function createExpenseElement(expense) {
+  // TODO: destructure what you need from expense
+  // TODO: create an <li>, set its text
+  // TODO: add a class if it's paid
+  // TODO: create the two buttons, each with a click listener
+  // TODO: append the buttons to the <li>
+  // TODO: return the <li>
+}
+
+function render() {
+  // TODO: clear the list
+  // TODO: if there are no expenses, show an empty-state message and stop
+  // TODO: loop the data, append one element per expense
+  // TODO: update the summary line
+}
+
+// ---------- listening ----------
+// Connects what the user does to the data-change functions.
+
+// TODO: listen for the form's "submit"
+//       - stop the page reloading
+//       - read the input values (remember: .value is always a string)
+//       - ignore empty input
+//       - call addExpense
+//       - clear the inputs
+
+render();

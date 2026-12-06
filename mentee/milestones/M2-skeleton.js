@@ -26,8 +26,22 @@
 
 function addExpense(label, amount, category) {
   // TODO: build a new expense object with a unique id
+
+  const newExpense = {
+    id: Date.now(),
+    expenseName: label,
+    cost: amount,
+    type: category,
+    isPaid: false,
+  };
   // TODO: add it to expenses
+
+  expenses.push(newExpense);
   // TODO: render()
+  
+  render()
+
+  
 }
 
 function togglePaid(id) {
