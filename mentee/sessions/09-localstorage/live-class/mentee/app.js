@@ -75,7 +75,13 @@ const defaultProfile = {
 // Also open DevTools → Application → Local Storage to see the values.
 
 function testStorage() {
-  // your code here
+  localStorage.setItem("userName", "Alex Rivera");
+  localStorage.setItem("userAge", String(28));
+  localStorage.setItem("isDark", String(false));
+
+  console.log(localStorage.getItem("userName"));
+  console.log(localStorage.getItem("userAge"));
+  console.log(localStorage.getItem("isDark"));
 }
 
 testStorage();
@@ -104,7 +110,33 @@ testStorage();
 // Call testObjectStorage().
 
 function testObjectStorage() {
-  // your code here
+  const skillsArray = ["JS", "CSS", "React"];
+
+  // without stringify:
+  localStorage.setItem("badskills", skillsArray);
+  console.log(localStorage.getItem("badskills"));
+
+  // with stringify:
+  localStorage.setItem("goodSkills", JSON.stringify(skillsArray));
+  const rawString = localStorage.getItem("goodSkills");
+  console.log(rawString);
+
+  const parseBack = JSON.parse(rawString);
+  console.log(parseBack);
+
+  console.log(parseBack[0]);
+
+  const user = { name: "Alex", age: 28 };
+  // const userString = JSON.stringify(user);
+  // localStorage.setItem("user", userString);
+  localStorage.setItem("user", JSON.stringify(user));
+
+  // const retrievedUser = localStorage.getItem("user");
+  // const parsedUser = JSON.parse(retrievedUser);
+  const parsedUser = JSON.parse(localStorage.getItem("user"));
+
+  console.log(parsedUser);
+  console.log(parsedUser.name);
 }
 
 testObjectStorage();
@@ -141,11 +173,26 @@ testObjectStorage();
 //     .map(li => li.textContent)
 
 function getCurrentSkills() {
-  // your code here
+  // const skills = document.getElementById('skills-list');
+  return Array.from(document.querySelectorAll("#skills-list li")).map(
+    (li) => li.textContent,
+  );
 }
 
 function saveProfile() {
-  // your code here
+  const profileData = {
+    bio: document.getElementById("bio-input").value,
+    skills: getCurrentSkills(), // ['JS', 'React']
+    status: document.getElementById("status-select").value,
+    darkMode: document.body.classList.contains("dark"),
+  };
+
+  localStorage.setItem("profileData", JSON.stringify(profileData));
+  const statusEl = document.getElementById("storage-status");
+  statusEl.textContent = "✅ Saved at " + new Date().toLocaleTimeString();
+  statusEl.className = "saved";
+
+  console.log("Profile Data Saved: ", profileData);
 }
 
 // Wire up the Save button:
@@ -175,7 +222,9 @@ document.getElementById("save-btn").addEventListener("click", saveProfile);
 // the count can never go stale.
 
 function updateCharCount() {
-  // your code here
+  const len = document.getElementById("bio-input").value.length;
+
+  document.getElementById("char-count").textContent = len + " / 200";
 }
 
 // ----------------------------------------------------------
@@ -234,7 +283,15 @@ function updateCharCount() {
 //     case, resetting while in dark mode leaves the page dark.
 
 function applyDarkMode(isDark) {
-  // your code here
+  const themeButton = document.getElementById("theme-btn");
+
+  if (isDark) {
+    document.body.classList.add("dark");
+    themeButton.textContent = "☀️ Light Mode";
+  } else {
+    document.body.classList.remove("dark");
+    themeButton.textContent = "🌙 Dark Mode";
+  }
 }
 
 // Then declare a function called renderWithDefaults.
@@ -254,11 +311,41 @@ function applyDarkMode(isDark) {
 // status dropdown, dark mode class, theme button text.
 
 function renderWithDefaults() {
-  // your code here
+  document.getElementById("bio-input").value = defaultProfile.bio;
+  document.getElementById("skills-list").innerHTML = "";
+  defaultProfile.skills.forEach((skill) => addSkillToPage(skill));
+
+  document.getElementById("status-select").value = defaultProfile.status;
+  renderStatusBadge(defaultProfile.status);
+  applyDarkMode(defaultProfile.darkMode);
+  updateCharCount();
 }
 
 function loadProfile() {
-  // your code here
+  const saved = localStorage.getItem("profileData");
+
+  if (!saved) {
+    renderWithDefaults();
+    return;
+  }
+
+  const profileData = JSON.parse(saved);
+
+  document.getElementById("bio-input").value = profileData.bio;
+
+  document.getElementById("skills-list").innerHTML = "";
+  profileData.skills.forEach((skill) => addSkillToPage(skill));
+
+  document.getElementById("status-select").value = profileData.status;
+  renderStatusBadge(profileData.status);
+
+  applyDarkMode(profileData.darkMode);
+
+  updateCharCount();
+
+  const statusEl = document.getElementById("storage-status");
+  statusEl.textContent = "✅ Profile loaded from storage";
+  statusEl.className = "saved";
 }
 
 // ----------------------------------------------------------
@@ -290,7 +377,12 @@ function loadProfile() {
 //    to "Reset to Defaults" so the label matches the behaviour.
 
 function resetProfile() {
-  // your code here
+  localStorage.removeItem("profileData");
+  renderWithDefaults();
+
+  const statusEl = document.getElementById("storage-status"); // p
+  statusEl.textContent = "↩️ Reset to defaults";
+  statusEl.className = "cleared";
 }
 
 document.getElementById("clear-btn").addEventListener("click", resetProfile);
@@ -306,7 +398,6 @@ document.getElementById("clear-btn").addEventListener("click", resetProfile);
 // Parameter: skillName
 // Creates a <li>, sets textContent, adds click-to-remove,
 // appends to #skills-list, updates skill count.
-// (Same as Event Listeners lesson — copy your logic here)
 
 function addSkillToPage(skillName) {
   // your code here
@@ -322,7 +413,6 @@ function updateSkillCount() {
 // Declare a function called renderStatusBadge.
 // Parameter: status
 // Sets the #status-badge text and class based on status value.
-// (Same as Event Listeners lesson)
 
 function renderStatusBadge(status) {
   // your code here
@@ -332,7 +422,6 @@ function renderStatusBadge(status) {
 // PART 7 — EXISTING EVENT LISTENERS
 // ----------------------------------------------------------
 // Wire up the remaining interactions
-// (carried from Event Listeners lesson).
 
 // TASK 8 — wire up theme toggle, skill form, and status change
 // a) Dark mode toggle:
