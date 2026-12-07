@@ -246,24 +246,25 @@ function addExpense(label, amount, category) {
 function togglePaid(id) {
   
     // TODO: find the expense with this id
-  const updateExpense = expenses.find((id) => id.isPaid); 
+  const updateExpense = expenses.find((expense) => expense.isPaid === id); 
   
   // TODO: flip its isPaid
   // Note for me: I have to make sure that I access the key when I am trying to make the change.
-    updateExpense.isPaid = updateExpense.isPaid? false : true; 
+    updateExpense.isPaid = !updateExpense.isPaid;
 
   // TODO: render()
-    //render()
-    return updateExpense
+    render()
 }
+    
 
-console.log( "This is the result of the togglepaid function:")
-
-console.log(togglePaid(expenses[1]))
 
 function deleteExpense(id) {
   // TODO: keep every expense EXCEPT the one with this id
+
+  const newExpenses = expenses.filter((expense) => expense.id !== id )
+
   // TODO: render()
+  render()
 }
 
 // ---------- drawing ----------
@@ -271,15 +272,38 @@ function deleteExpense(id) {
 
 function createExpenseElement(expense) {
   // TODO: destructure what you need from expense
+  const {id, expenseName, cost, isPaid} = expense
   // TODO: create an <li>, set its text
+  const expenseElement = document.createElement("li");
+  expenseElement.textContent = `Expense: ${expenseName} Cost: ${cost}`
   // TODO: add a class if it's paid
+  if (isPaid) {
+    expenseElement.classList.add("paid")
+  }
   // TODO: create the two buttons, each with a click listener
+
+  const toggleButton = Document.createElement("button");
+  toggleButton.textContent = isPaid ? "Not Paid" : "Paid";
+  toggleButton.addEventListener("click", () => toggleButton(id))
+
+  const deleteButton = Document.createElement("button");
+  deleteButton.textContent = "Delete";
+  deleteButton.addEventListener("click", () => deleteExpense(id))
+
   // TODO: append the buttons to the <li>
+
+  expenseElement.append(toggleButton, deleteButton);
+
   // TODO: return the <li>
+  return expenseElement;
 }
+
+
+// What I'm working on: add the elements into the html doc then add them above to be called on 
 
 function render() {
   // TODO: clear the list
+
   // TODO: if there are no expenses, show an empty-state message and stop
   // TODO: loop the data, append one element per expense
   // TODO: update the summary line

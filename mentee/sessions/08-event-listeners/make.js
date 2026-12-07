@@ -38,56 +38,57 @@ function addSong(title, plays) {
 }
 
 // Toggle Favorite
-function toggleFavourite(id) { //
-  const song = songs.find((song) => song.id === id);
-  if (!song) return;
+function toggleFavourite(id) { 
+  const song = songs.find((song) => song.id === id); // This looks through the songs array and at each object compares the id of that object to the id that is passed in by the parameter until it finds a match
+  if (!song) return; // if it doesn't find the song with that id key then it just returns nothing
 
-  song.isFavourite = !song.isFavourite;
+  song.isFavourite = !song.isFavourite; // this changes the song that was found key to the opposite of what it was
 
-  render();
+  render(); // calls the render function to show the new changes
 }
 
 // Delete Function
 function deleteSong(id) {
-  songs = songs.filter((song) => song.id !== id);
-  render();
+  songs = songs.filter((song) => song.id !== id); // This looks through the array of songs and grabs everything that does not have the same id of the parameter.
+  render(); // calls the render function to show the new changes
 }
 
 // Create Song Element
-function createSongElem({ id, title, plays, isFavourite }) {
-  const songItem = document.createElement("li");
+function createSongElem({ id, title, plays, isFavourite }) { // this is using destructuring to access the keys of object. This way as long as the key exists I can pull it directly
+  
+  const songItem = document.createElement("li"); // This uses a method of the dom class and creates a list element
 
-  songItem.textContent = `${title} - ${plays} plays`;
+  songItem.textContent = `${title} - ${plays} plays`; // this uses temporal literal strings to make a list item show the title and amount of plays for each song
 
   if (isFavourite) {
-    songItem.classList.add("favourite");
+    songItem.classList.add("favourite"); // if the key of isFavourite is true then the css class of favourite will be added to the element 
   }
 
-  const favouriteBtn = document.createElement("button");
-  favouriteBtn.textContent = isFavourite ? "Unfavourite" : "Favourite";
-  favouriteBtn.addEventListener("click", () => toggleFavourite(id));
+  const favouriteBtn = document.createElement("button"); // This creates a button element 
+  favouriteBtn.textContent = isFavourite ? "Unfavourite" : "Favourite"; // this will look at the key of isFavourite. If the value is true then it shows the text Unfavourite if false it shows Favourite
+  favouriteBtn.addEventListener("click", () => toggleFavourite(id)); // this will wait for a click event. Everytime there is a click event it will run the toggleFavourite function with id argument passed in 
 
-  const deleteButton = document.createElement("button");
-  deleteButton.textContent = "Del";
-  deleteButton.addEventListener("click", () => deleteSong(id));
+  const deleteButton = document.createElement("button"); 
+  deleteButton.textContent = "Del"; // This shows the text of Del
+  deleteButton.addEventListener("click", () => deleteSong(id)); // this will wait for a click event. Everytime there is a click event it will run the deleteSong function with id argument passed in 
 
-  songItem.append(favouriteBtn, deleteButton);
+  songItem.append(favouriteBtn, deleteButton); // this uses the method of HTML class to add on the elements created earlier of favouriteBtn and deleteButton to the initially created list element
 
-  return songItem;
+  return songItem; // shows the songitem element 
 }
 
 // Render
 function render() {
   // Clear container
-  songList.textContent = "";
+  songList.textContent = ""; //clears the song list on each run so no old data saves
 
-  if (songs.length > 0) {
+  if (songs.length > 0) { // checks to see if the songs array is longer than 0 
     // Create and add each song element to the container
-    songs.forEach((song) => {
-      songList.append(createSongElem(song));
+    songs.forEach((song) => { // takes each object from the songs array and does something to it.
+      songList.append(createSongElem(song)); // within the ul element of songList it adds the function of createSongElem with that object that was pulled from the array
     });
-  } else {
-    summary.textContent = "No Songs Yet, Add a Song.";
+  } else { 
+    summary.textContent = "No Songs Yet, Add a Song."; // shows this text when the summary does 
     return;
   }
 append()
