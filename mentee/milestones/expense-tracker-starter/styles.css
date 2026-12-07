@@ -53,9 +53,9 @@ h1 {
 /* ---------- form ---------- */
 
 form {
-  display: flex;
+  display: grid;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: .4rem;
   margin: 0 0 2rem;
 }
 
