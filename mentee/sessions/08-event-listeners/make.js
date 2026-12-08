@@ -88,10 +88,10 @@ function render() {
       songList.append(createSongElem(song)); // within the ul element of songList it adds the function of createSongElem with that object that was pulled from the array
     });
   } else { 
-    summary.textContent = "No Songs Yet, Add a Song."; // shows this text when the summary does 
+    summary.textContent = "No Songs Yet, Add a Song."; // shows this text when the summary does not have any objects within the array of songs
     return;
   }
-append()
+
 
 
   const fav = songs.filter((song) => song.isFavourite).length;

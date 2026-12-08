@@ -16,15 +16,19 @@
 
   <!-- Part 1: nothing goes here yet. Everything happens in the Console.
        Part 2: this is where your form, summary and list will live. -->
-      <form>
+      <form id="expenseForm">
         <label for="createExpense">Expense Name:</label>
-        <input id="createExpense" type="text" placeholder="Enter a new Expense"/>
+        <input id="createExpense" type="text" placeholder="Enter a New Expense"/>
         <br/>
         <label for="createCost">Cost:</label>
-        <input id="createCost" placeholder="10" type="number"/>
+        <input id="createCost" placeholder="10" type="number" min="1" />
         <button type="submit">Submit</button>
       </form>
-       <ul id="Expense List"></ul>
+      <h2>Summary Of Expenses:</h2>
+      <p id="summary"></p>
+
+      <h4>Expense List:</h4>
+       <ul id="expenseList"></ul>
 
   <script src="app.js" defer></script>
 </body>

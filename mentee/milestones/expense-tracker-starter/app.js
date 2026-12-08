@@ -28,6 +28,11 @@ let expenses = [
 
 ]
 
+const list = document.getElementById("expenseList")
+const summary = document.getElementById("summary")
+const expenseForm = document.getElementById("expenseForm")
+const createExpense = document.getElementById("createExpense")
+const createCost = document.getElementById("createCost")
 
 
 // ---------- functions ----------
@@ -299,12 +304,15 @@ function createExpenseElement(expense) {
 }
 
 
-// What I'm working on: add the elements into the html doc then add them above to be called on 
 
 function render() {
   // TODO: clear the list
+  list.textContent=""
 
   // TODO: if there are no expenses, show an empty-state message and stop
+  if (expenses.length < 0) {
+    summary.textContent = "There are no expenses listed."
+  }
   // TODO: loop the data, append one element per expense
   // TODO: update the summary line
 }
