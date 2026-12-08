@@ -400,23 +400,57 @@ document.getElementById("clear-btn").addEventListener("click", resetProfile);
 // appends to #skills-list, updates skill count.
 
 function addSkillToPage(skillName) {
-  // your code here
+  const skillsList = document.getElementById("skills-list");
+  const li = document.createElement("li");
+  li.textContent = skillName;
+
+  li.addEventListener("click", function () {
+    li.remove();
+    updateSkillCount();
+    saveProfile();
+  });
+
+  skillsList.appendChild(li);
+  updateSkillCount();
 }
 
 // Declare a function called updateSkillCount.
 // Updates #skill-count with the current number of skills.
 
 function updateSkillCount() {
-  // your code here
+  const skillsList = document.getElementById("skills-list");
+  const skillCount = document.getElementById("skill-count");
+  skillCount.textContent = skillsList.children.length;
 }
+
+// function updateSkillCount(){
+//   const skills = document.querySelectorAll("#skills-list li");
+//   document.getElementById("skill-count").textContent = skills.length
+// }
 
 // Declare a function called renderStatusBadge.
 // Parameter: status
 // Sets the #status-badge text and class based on status value.
 
 function renderStatusBadge(status) {
-  // your code here
+  const badge = document.getElementById("status-badge");
+  badge.classList.remove("active", "away", "offline");
+
+  if (status === "active") {
+    badge.textContent = "🟢 Active";
+    badge.classList.add("active");
+  } else if (status === "away") {
+    badge.textContent = "🟡 Away";
+    badge.classList.add("away");
+  } else {
+    badge.textContent = "🔴 Offline";
+    badge.classList.add("offline");
+  }
 }
+
+// 🟢 Active
+// 🟡 Away
+// 🔴 Offline
 
 // ----------------------------------------------------------
 // PART 7 — EXISTING EVENT LISTENERS
@@ -443,15 +477,28 @@ function renderStatusBadge(status) {
 //    calls renderStatusBadge.
 
 function handleThemeToggle() {
-  // your code here
+  const isDark = document.body.classList.contains("dark");
+  applyDarkMode(!isDark);
+  saveProfile();
 }
 
 function handleSkillSubmit(event) {
-  // your code here
+  event.preventDefault();
+  const skillInput = document.getElementById("skill-input");
+  const skillName = skillInput.value.trim();
+
+  if (skillName) {
+    addSkillToPage(skillName);
+    saveProfile();
+    skillInput.value = "";
+  } else {
+    alert("Please type a skill thanks.");
+  }
 }
 
 function handleStatusChange(event) {
-  // your code here
+  renderStatusBadge(event.target.value);
+  saveProfile();
 }
 
 document
@@ -486,7 +533,8 @@ document
 document
   .getElementById("bio-input")
   .addEventListener("input", function (event) {
-    // your code here
+    updateCharCount();
+    saveProfile();
   });
 
 // ============================================================
