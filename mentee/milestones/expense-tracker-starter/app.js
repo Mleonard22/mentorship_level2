@@ -33,6 +33,7 @@ const summary = document.getElementById("summary")
 const expenseForm = document.getElementById("expenseForm")
 const createExpense = document.getElementById("createExpense")
 const createCost = document.getElementById("createCost")
+const createCategory = document.getElementById("createCategory")
 
 
 // ---------- functions ----------
@@ -255,7 +256,11 @@ function togglePaid(id) {
   
   // TODO: flip its isPaid
   // Note for me: I have to make sure that I access the key when I am trying to make the change.
+    if (!updateExpense) return;
+    
     updateExpense.isPaid = !updateExpense.isPaid;
+
+  
 
   // TODO: render()
     render()
@@ -275,25 +280,26 @@ function deleteExpense(id) {
 // ---------- drawing ----------
 // These build the page from the data. They never change the data.
 
-function createExpenseElement(expense) {
+function createExpenseElement({id, expenseName, cost, isPaid}) {
   // TODO: destructure what you need from expense
-  const {id, expenseName, cost, isPaid} = expense
+//   const {id, expenseName, cost, isPaid} = expense // why didnt this work?
   // TODO: create an <li>, set its text
   const expenseElement = document.createElement("li");
   expenseElement.textContent = `Expense: ${expenseName} Cost: ${cost}`
   // TODO: add a class if it's paid
+ 
   if (isPaid) {
     expenseElement.classList.add("paid")
   }
   // TODO: create the two buttons, each with a click listener
 
-  const toggleButton = Document.createElement("button");
+  const toggleButton = document.createElement("button");
   toggleButton.textContent = isPaid ? "Not Paid" : "Paid";
-  toggleButton.addEventListener("click", () => toggleButton(id))
+  toggleButton.addEventListener("click", () => togglePaid(id));
 
-  const deleteButton = Document.createElement("button");
+  const deleteButton = document.createElement("button");
   deleteButton.textContent = "Delete";
-  deleteButton.addEventListener("click", () => deleteExpense(id))
+  deleteButton.addEventListener("click", () => deleteExpense(id));
 
   // TODO: append the buttons to the <li>
 
@@ -311,10 +317,20 @@ function render() {
 
   // TODO: if there are no expenses, show an empty-state message and stop
   if (expenses.length < 0) {
-    summary.textContent = "There are no expenses listed."
+    summary.textContent = "There are no expenses listed.";
+    return  
+    // TODO: loop the data, append one element per expense
+  } else {
+    expenses.forEach((expense) => list.append(createExpenseElement(expense)))
   }
-  // TODO: loop the data, append one element per expense
+
   // TODO: update the summary line
+
+  const paidExpense = expenses.filter((expense) => expense.isPaid).length
+
+  summary.textContent =`There is ${paidExpense} paid expenses out of ${expenses.length}`
+
+
 }
 
 // ---------- listening ----------
@@ -326,5 +342,24 @@ function render() {
 //       - ignore empty input
 //       - call addExpense
 //       - clear the inputs
+
+expenseForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const title = createExpense.value.trim();
+    const amount = Number(createCost.value);
+    const category = createCategory.value.trim();
+
+    if (!title || createExpense.value.trim() === "") return;
+    if (!Number.isInteger(amount) || amount < 0) return;
+    if (!category || createCategory.value.trim() === "") return;
+
+    addExpense(title, amount, category);
+
+    createExpense.value = "";
+    createCost.value = "";
+    createCategory.value = "";
+});
+
 
 render();

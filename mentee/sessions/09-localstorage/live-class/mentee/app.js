@@ -120,7 +120,7 @@ function testObjectStorage() {
   localStorage.setItem("goodSkills", JSON.stringify(skillsArray));
   const rawString = localStorage.getItem("goodSkills");
   console.log(rawString);
-
+  console.log("stopped here")
   const parseBack = JSON.parse(rawString);
   console.log(parseBack);
 
