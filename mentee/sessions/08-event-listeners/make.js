@@ -115,4 +115,17 @@ songform.addEventListener("submit", (event) => {
   playsInput.value = "";
 });
 
+// session 8 Homework:
+
+const allDeleteBtn = document.getElementById("allDelete")
+
+function deleteAllSongs() {
+  songs = songs.filter((song) => song.isFavourite === false); 
+
+  render()
+}
+
+
+allDeleteBtn.addEventListener("click", () => deleteAllSongs())
+
 render();

@@ -78,6 +78,13 @@ let tasks = [];
 
 function saveTasks() {
   // your code here
+  localStorage.setItem("taskBoardData", JSON.stringify(tasks))
+
+  const saveBtn = document.getElementById("save-indicator");
+  saveBtn.classList.add("visible")
+  setTimeout(function() {
+    saveBtn.classList.remove("visible")
+  }, 1500)
 }
 
 // ----------------------------------------------------------
@@ -101,6 +108,18 @@ function saveTasks() {
 
 function loadTasks() {
   // your code here
+  
+  const raw = localStorage.getItem('taskBoardData');
+  
+  if (raw === null) {
+    
+    tasks = [...defaultTasks]
+    saveTasks()
+    return
+    
+  } else {
+    tasks = JSON.parse(raw)
+  }
 }
 
 // ----------------------------------------------------------
@@ -129,7 +148,52 @@ function loadTasks() {
 // Return the <li> — do NOT append it here.
 
 function createTaskCard(task) {
-  // your code here
+  const listElement = document.createElement("li");
+   listElement.classList.add("task-card")
+   listElement.dataset.id = task.id
+   listElement.priority = task.priority
+
+ 
+  // const {id, priority, title, status} = task
+  
+  const titleEl = document.createElement("p");
+  titleEl.classList.add("task-title");
+  titleEl.textContent = task.title;
+ 
+  const metaEl = document.createElement("div")
+  metaEl.classList.add("task-meta")
+
+  const prioritySpan = document.createElement("span")
+  prioritySpan.classList.add("prority-" + task.priority)
+
+
+  const assigneeSpan = document.createElement("span")
+  assigneeSpan.classList.add(`👤 ${task.assignee}`)
+
+  metaEl.append(prioritySpan, assigneeSpan);
+
+  const actionsEle = document.createElement("div")
+  actionsEle.classList.add("card-actions")
+
+  const completeBtn = document.createElement("button")
+  completeBtn.classList.add("complete-btn")
+  completeBtn.textContent = "✅ Complete"
+
+  const removeBtn = document.createElement("button")
+  removeBtn.classList.add("remove-btn")
+  removeBtn.textContent = "🗑️ Remove"
+
+  actionsEle.append(completeBtn, removeBtn);
+
+  if (task.status === "done") {
+    listElement.classList.add("completed")
+  }
+
+
+
+  listElement.append(titleEl, metaEl, actionsEle)
+
+  return listElement
 }
 
 // ----------------------------------------------------------

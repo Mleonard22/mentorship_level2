@@ -252,7 +252,7 @@ function addExpense(label, amount, category) {
 function togglePaid(id) {
   
     // TODO: find the expense with this id
-  const updateExpense = expenses.find((expense) => expense.isPaid === id); 
+  const updateExpense = expenses.find((expense) => expense.id === id); 
   
   // TODO: flip its isPaid
   // Note for me: I have to make sure that I access the key when I am trying to make the change.
@@ -271,7 +271,7 @@ function togglePaid(id) {
 function deleteExpense(id) {
   // TODO: keep every expense EXCEPT the one with this id
 
-  const newExpenses = expenses.filter((expense) => expense.id !== id )
+expenses = expenses.filter((expense) => expense.id !== id )
 
   // TODO: render()
   render()
@@ -316,7 +316,7 @@ function render() {
   list.textContent=""
 
   // TODO: if there are no expenses, show an empty-state message and stop
-  if (expenses.length < 0) {
+  if (expenses.length === 0) {
     summary.textContent = "There are no expenses listed.";
     return  
     // TODO: loop the data, append one element per expense
