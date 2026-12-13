@@ -149,9 +149,9 @@ function loadTasks() {
 
 function createTaskCard(task) {
   const listElement = document.createElement("li");
-   listElement.classList.add("task-card")
-   listElement.dataset.id = task.id
-   listElement.priority = task.priority
+   listElement.classList.add("task-card");
+   listElement.dataset.id = task.id;
+   listElement.priority = task.priority;
 
  
   // const {id, priority, title, status} = task
@@ -160,38 +160,38 @@ function createTaskCard(task) {
   titleEl.classList.add("task-title");
   titleEl.textContent = task.title;
  
-  const metaEl = document.createElement("div")
-  metaEl.classList.add("task-meta")
+  const metaEl = document.createElement("div");
+  metaEl.classList.add("task-meta");
 
-  const prioritySpan = document.createElement("span")
-  prioritySpan.classList.add("prority-" + task.priority)
+  const prioritySpan = document.createElement("span");
+  prioritySpan.classList.add("prority-" + task.priority);
 
 
-  const assigneeSpan = document.createElement("span")
-  assigneeSpan.classList.add(`👤 ${task.assignee}`)
+  const assigneeSpan = document.createElement("span");
+  assigneeSpan.classList.add(`👤 ${task.assignee}`);
 
   metaEl.append(prioritySpan, assigneeSpan);
 
-  const actionsEle = document.createElement("div")
-  actionsEle.classList.add("card-actions")
+  const actionsEle = document.createElement("div");
+  actionsEle.classList.add("card-actions");
 
   const completeBtn = document.createElement("button")
-  completeBtn.classList.add("complete-btn")
-  completeBtn.textContent = "✅ Complete"
+  completeBtn.classList.add("complete-btn");
+  completeBtn.textContent = "✅ Complete";
 
-  const removeBtn = document.createElement("button")
-  removeBtn.classList.add("remove-btn")
-  removeBtn.textContent = "🗑️ Remove"
+  const removeBtn = document.createElement("button");
+  removeBtn.classList.add("remove-btn");
+  removeBtn.textContent = "🗑️ Remove";
 
   actionsEle.append(completeBtn, removeBtn);
 
   if (task.status === "done") {
     listElement.classList.add("completed")
-  }
+  };
 
 
 
-  listElement.append(titleEl, metaEl, actionsEle)
+  listElement.append(titleEl, metaEl, actionsEle);
 
   return listElement
 }
@@ -224,13 +224,31 @@ function createTaskCard(task) {
 //   #count-inprogress → inprogress.length    (just the number — no label)
 //   #count-done       → done.length          (just the number — no label)
 
-function updateCounts() {
-  // your code here
-}
-
 function renderBoard() {
   // your code here
+ listElement.innerHTML = "";
+
+ defaultTasks.forEach((task) => listElement.append(createTaskCard(task)))
+
+ updateCounts()
 }
+
+function updateCounts() {
+  // your code here
+  const done = tasks.filter((task) => task.status === "done");
+  const pending = defaultTasks.filter((task) => task.priority !== "done");
+  const todo = defaultTasks.filter((task) => task.status === "todo");
+  const inProgress = defaultTasks.filter((task) => task.status === "inprogress")
+
+  const taskCount = document.getElementById("task-count")
+  taskCount.textContent = tasks
+
+}
+
+
+
+
+
 
 // ----------------------------------------------------------
 // TASK 5 — handleAddTask
