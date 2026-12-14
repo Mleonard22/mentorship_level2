@@ -236,12 +236,27 @@ function renderBoard() {
 function updateCounts() {
   // your code here
   const done = tasks.filter((task) => task.status === "done");
-  const pending = defaultTasks.filter((task) => task.priority !== "done");
+  const pending = defaultTasks.filter((task) => task.status !== "done");
   const todo = defaultTasks.filter((task) => task.status === "todo");
-  const inProgress = defaultTasks.filter((task) => task.status === "inprogress")
+  const inProgress = defaultTasks.filter((task) => task.status === "inprogress");
 
-  const taskCount = document.getElementById("task-count")
-  taskCount.textContent = tasks
+  const taskCount = document.getElementById("task-count");
+  taskCount.textContent = tasks.length + " tasks";
+
+  const completedCount = document.getElementById("completed-count");
+  completedCount.textContent = "✅ " + done.length + " done";
+
+  const pendingCount = document.getElementById("pending-count");
+  pendingCount.textContent = "⏳ " + pending.length + " pending";
+
+  const countTodo = document.getElementById("count-todo")
+  countTodo.textContent = todo.length
+
+  const countInprogress = document.getElementById("count-inprogress")
+  countInprogress.textContent = inProgress.length
+
+  const countDone = document.getElementById("count-done")
+  countDone.textContent = done.length
 
 }
 
@@ -279,6 +294,34 @@ function updateCounts() {
 
 function handleAddTask() {
   // your code here
+  const taskTitleInput = document.getElementById("task-title-input").value.trim();
+
+  const taskAssigneeInput = document.getElementById("task-assignee-input").value.trim();
+
+  const taskPriorityInput = document.getElementById("task-priority-input").value;
+
+  const taskStatusInput = document.getElementById("task-status-input").value
+
+  if (taskTitleInput === "") return;
+
+  const newTask = {
+    id: Date.now(),
+    title: taskTitleInput,
+    assignee: taskAssigneeInput || "Unassigned",
+    priority: taskPriorityInput,
+    status: taskStatusInput,
+  }
+
+  tasks.push(newTask)
+
+  saveTasks()
+
+  renderBoard()
+
+  taskTitleInput.value = ""
+  taskAssigneeInput.value = ""
+
+
 }
 
 document
@@ -311,6 +354,8 @@ document
 
 function handleBoardClick(event) {
   // your code here
+
+  
 }
 
 document.querySelector(".board").addEventListener("click", handleBoardClick);
