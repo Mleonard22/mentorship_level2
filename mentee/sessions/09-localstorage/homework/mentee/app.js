@@ -107,7 +107,7 @@ function saveTasks() {
 // ⚠️  Always check for null before parsing.
 
 function loadTasks() {
-  // your code here
+
   
   const raw = localStorage.getItem('taskBoardData');
   
@@ -116,10 +116,9 @@ function loadTasks() {
     tasks = [...defaultTasks]
     saveTasks()
     return
-    
-  } else {
+  } 
     tasks = JSON.parse(raw)
-  }
+  
 }
 
 // ----------------------------------------------------------
@@ -168,7 +167,7 @@ function createTaskCard(task) {
 
 
   const assigneeSpan = document.createElement("span");
-  assigneeSpan.classList.add(`👤 ${task.assignee}`);
+  assigneeSpan.textContent = (`👤 ${task.assignee}`);
 
   metaEl.append(prioritySpan, assigneeSpan);
 
@@ -226,9 +225,31 @@ function createTaskCard(task) {
 
 function renderBoard() {
   // your code here
- listElement.innerHTML = "";
+  const toDoList = document.getElementById("list-todo")
 
- defaultTasks.forEach((task) => listElement.append(createTaskCard(task)))
+  toDoList.innerHTML = "";
+
+  const inProgressList = document.getElementById("list-inprogress");
+
+  inProgressList.innerHTML = ""
+
+  
+  const doneList = document.getElementById("list-done")
+
+  doneList.innerHTML = ""
+  
+
+ tasks.forEach((task) => {
+const createTask = createTaskCard(task);
+if (task.status === "todo" ) {
+  toDoList.append(createTask)
+   
+} else if  (task.status === "inprogress") {
+  inProgressList.append(createTask)
+} else if (task.status === "done") {
+  doneList.append(createTask)
+}
+ })
 
  updateCounts()
 }
@@ -354,9 +375,36 @@ document
 
 function handleBoardClick(event) {
   // your code here
+ const card = event.target.closest(".task-card"); // would like some more explanation on this
+
+ if (!card) return
+
+ const taskId = parseInt(card.dataset.id);
+const compareTask = tasks.find((task => task.id === taskId))
 
   
+  if (event.target.classList.contains("complete-btn"))
+    {
+    if (!compareTask){
+      return;
+    }
+
+    compareTask.status = "done"; // I'm not sure if this is right
+    saveTasks()
+    renderBoard()
+  }
+
+  if (event.target.classList.contains("remove-btn")){
+    const index = tasks.findIndex((task) => task.id === taskId);
+    if (index !== 1){
+      tasks.splice(index, 1)
+    } 
+      saveTasks()
+    renderBoard()
+  }
+    // would like some clarity on this
 }
+
 
 document.querySelector(".board").addEventListener("click", handleBoardClick);
 
@@ -379,6 +427,11 @@ document.querySelector(".board").addEventListener("click", handleBoardClick);
 
 function handleClearAll() {
   // your code here
+  if (!confirm("Clear all tasks? This cannot be undone.")) return; // how does this work 
+  localStorage.removeItem("taskBoardData")
+  tasks = [...defaultTasks]
+  saveTasks()
+  renderBoard()
 }
 
 document.getElementById("clear-btn").addEventListener("click", handleClearAll);
@@ -395,6 +448,8 @@ document.getElementById("clear-btn").addEventListener("click", handleClearAll);
 
 function init() {
   // your code here
+  loadTasks()
+  renderBoard()
 }
 
 // ----------------------------------------------------------
