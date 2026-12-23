@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Final Project</title>
+</head>
+<body>
+ 
+ <nav class="navbar" id="main-menu">
+    <ul>
+        <li><a>Home</a></li>
+        <li><a>Contact Me</a></li>
+    </ul>
+ </nav>
+
+<h3>Quote</h3>
+<div id="quote">
+</div>
+
+<h3>Weather</h3>
+<div id="weather">
+</div>
+
+<h3>Add a Task</h3>
+<div>
+    <label for="task">Task Name:</label>
+    <input type="text" id="task" placeholder="Enter the Task Name"> 
+    <label for="priority">Priority:</label>
+    <select name="priority" id="priority">
+        <option value="">Select a Priority Level</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+    </select>
+</div>
+
+<h3>In Progress</h3>
+<div id="inProgress">
+    <ul id="progressList"></ul>
+</div>
+
+<h3>Completed</h3>
+<div id="completed">
+    <ul id="completeList"></ul>
+</div>
+    
+<!-- section for stats on tasks -->
+
+
+</body>
+<script src="project.js" defer></script>
+</html>
