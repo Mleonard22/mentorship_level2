@@ -11,3 +11,202 @@ body {
     min-height: 100vh;
     transition: background-color 0.4s, color 0.5s;
 }
+
+body.dark {
+    background-color: #1a202c;
+    color: #e2e8f0 ;
+}
+
+
+/* This will look at all the elements within the body that has the class of dark and those respective class names and give it those properties */
+body.dark .profile-card, 
+body.dark .section-block,
+body.dark .site-header,
+body.dark .storage-info {
+background-color: #2d3748;
+border-color: #4a5568;
+}
+
+/* This is the same as the above
+body.dark :is(.profile-card, .section-block, .site-header, .storage-info) {
+    background-color: #2d3748;
+    border-color: #4a5568;
+} */
+
+body.dark :is(input, textarea, select) {
+    background-color: #4a5568;
+    color:  #e2e8f0;
+    border-color: #718096;
+}
+
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:16px 32px;
+    background-color: #fff;
+    /* syntax below is width, style, color */
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    transition: 
+    background-color 0.3s, 
+    border-color 0.3s;
+}
+
+.site-header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.header-actions button {
+    border: 1px solid #cbd5e0;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: none;
+    /* this will inherit from the parent element or keep going up till it can reach something */
+    color: inherit;
+    transition: background-color .2s;
+}
+
+.header-actions button:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.btn-save {
+    border-color: #48bb78 !important;
+    color: #276749 !important ;
+}
+
+.btn-save:hover {
+    background-color: #c6f6d5 !important;
+}
+
+.btn-clear {
+    border-color: #fc8181 !important;
+    color: #c53030 !important;
+}
+
+.btn-clear:hover {
+    background-color: #fed7d7 !important;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+.profile-card {
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    /* height: fit-content makes an element only as tall as its content needs, no taller. */
+    height: fit-content;
+    position: sticky;
+    top: 80px;
+    transition: 
+    background-color 0.3s,
+    border-color 0.2s;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #4f46e5;
+    color: #fff;
+    font-size: 1.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin:0 auto 16px;
+}
+
+.profile-card h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.profile-card p {
+    font-size: 0.875rem;
+    color: #718096;
+    margin-bottom: 4px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 10px;
+    background-color: #e2e8f0;
+    color:#4a5568;
+}
+
+.badge.active {
+    background-color: #c6f6d5;
+    color: #276749;
+}
+
+.badge.away {
+    background-color: #fefcbf;
+    color:  #744210;
+}
+
+.badge.offline {
+    background-color:  #fed7d7;
+    color: #742a2a;
+}
+
+.field-group {
+    margin-top: 16px;
+    text-align: left;
+}
+
+.field-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #718096;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.field-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.storage-info {
+    margin-top: 16px;
+    padding: 10px 12px;
+    background-color:#f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    text-align: left;
+    transition: background-color 0.3s;
+}
