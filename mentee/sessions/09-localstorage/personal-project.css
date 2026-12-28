@@ -348,5 +348,43 @@ body.dark #skills-list li:hover {
     /* I dont fully understand this property: */
     flex: 1 ;
     padding: 8px 12px;
-    ;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-family: inherit;
+    background-color: #fff;
+    color:inherit;
+}
+
+.add-form input:focus {
+    outline: none;
+    border-color: #4f46e5;
+}
+
+.add-form button {
+    padding: 8px 18px;
+    background-color:#4f46e5;
+    color: #fff;
+    border:none;
+    cursor: pointer;
+    transition: background-color 0.2s ;
+} 
+
+.add-form button:hover {
+  background-color: #4338ca;}
+
+
+.hint { 
+    font-size: 0.8rem;
+    color: #a0aec0;
+    margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+    .profile-card {
+        position: static;
+    }
 }
