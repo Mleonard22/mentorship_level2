@@ -8,6 +8,8 @@ const defaultProfile = {
     darkMode: true,
 }
 
+
+
 // 1st task: Saving profile data
 
 function saveProfile() {
@@ -17,4 +19,13 @@ function saveProfile() {
         status: document.getElementById("status-select").value,
         darkMode: document.body.classList.contains("dark")
     }
+
+    // we are setting the data we have 
+    localStorage.setItem("profileData", JSON.stringify(profileData))
+}
+
+// get a list of the current skills 
+
+function getCurrentSkills () {
+    return 
 }
